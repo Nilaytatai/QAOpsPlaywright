@@ -49,6 +49,7 @@ test.beforeEach(async ({ page }) => {
 customtest("@Web Login to Complete Order ", async ({ page, testDataForOrder }) => {
 
     const pomanager = new POManager(page)
+    
     await pomanager.loginPage.login(testDataForOrder.username, testDataForOrder.password)
 
     await pomanager.dashboardPage.searchProduct(testDataForOrder.productName)
@@ -67,5 +68,6 @@ customtest("@Web Login to Complete Order ", async ({ page, testDataForOrder }) =
     await pomanager.orderConfirmationPage.proceedToOrderHistryPage()
 
     await pomanager.orderHistoryPage.searchOrderandSelect(orderId!)
+    
 
 })
