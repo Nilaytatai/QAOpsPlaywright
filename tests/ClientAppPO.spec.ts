@@ -67,5 +67,6 @@ customtest("@Web Login to Complete Order ", async ({ page, testDataForOrder }) =
     await pomanager.orderConfirmationPage.proceedToOrderHistryPage()
 
     await pomanager.orderHistoryPage.searchOrderandSelect(orderId!)
+    
 
 })
