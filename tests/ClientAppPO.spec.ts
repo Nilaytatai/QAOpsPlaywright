@@ -11,7 +11,6 @@ const dataset = JSON.parse(JSON.stringify(placeorderTestData))
 //Test-Level Parameterization (Data-Driven)
 
 test.describe("2 tests are serially", () => {
-    
     test.describe.configure({ mode: 'serial' })
     for (const data of dataset) {
 
