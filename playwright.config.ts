@@ -4,22 +4,30 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
+import dotenv from 'dotenv';
+import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+// const environment = process.env.TEST_ENV || 'qa';
+// dotenv.config({ path: path.resolve(process.cwd(), `config/${environment}.env`) });
+// dotenv.config();
+
+dotenv.config({ path: path.resolve(__dirname, process.env.TEST_ENV ? `.env.${process.env.TEST_ENV}` : '.env') });
+
 export default defineConfig({
   timeout: 60000, //test timeout
   globalTimeout: 360000, //Global timeout
-  expect:{
-    timeout: 7500 
+  expect: {
+    timeout: 7500
   },
-  use:{
+  use: {
+    baseURL: process.env.BASE_URL,
     actionTimeout: 10000, // each action timeout
-    navigationTimeout: 7500
+    navigationTimeout: 10000
   },
 
   testDir: './tests',
@@ -34,6 +42,7 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+
 
   /* Configure projects for major browsers */
   projects: [
@@ -54,8 +63,8 @@ export default defineConfig({
         browserName: 'chromium',
         headless: false,
         //viewport:{width:720 , height:720}, //Window size
-        ignoreHTTPSErrors:true, //SSL Certification
-        permissions:['geolocation'], //allow location popup
+        ignoreHTTPSErrors: true, //SSL Certification
+        permissions: ['geolocation'], //allow location popup
         trace: 'on',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure', //record trace for each test, but remove it when test successed.
