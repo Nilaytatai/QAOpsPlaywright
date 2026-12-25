@@ -7,7 +7,9 @@
     "regression": "npx playwright test",
     "webTests": "npx playwright test --grep \"@Web\"",
     "chromeNewConfig": "npx playwright test tests/ClientAppPO.spec.ts --config playwright.config.ts --project=chrome --grep \"@Web\"",
-    "cloudchromeNewConfig": "npx playwright test tests/ClientAppPO.spec.ts --config=playwright.service.config.ts --project=chrome --grep \"@Web\" --workers=4"
+    "cloudchromeConfig": "npx playwright test tests/ClientAppPO.spec.ts --config=playwright.service.config.ts --project=chrome --grep \"@Web\" --workers=4",
+    "cloudchromeConfignotweb": "npx playwright test tests/ClientAppPO.spec.ts --config=playwright.service.config.ts --project=chrome --grep-invert \"@Web\" --workers=4"
+
   },
   "keywords": [],
   "author": "",
@@ -19,6 +21,7 @@
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10",
     "typescript": "^7.1.2"
   }
 }

@@ -24,7 +24,8 @@ jobs:
       if: github.event_name == 'push'
       env:
         PLAYWRIGHT_SERVICE_URL : ${{vars.PLAYWRIGHT_SERVICE_URL}}
-      run: npm run cloudchromeNewConfig
+      run: npm run cloudchromeConfig
+      run: npm run cloudchromeConfignotweb
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
