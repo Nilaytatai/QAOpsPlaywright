@@ -24,7 +24,7 @@ jobs:
       if: github.event_name == 'push'
       env:
         PLAYWRIGHT_SERVICE_URL : ${{vars.PLAYWRIGHT_SERVICE_URL}}
-      run: npx playwright test tests/ClientAppPO.spec.ts --config=playwright.service.config.ts --project=chrome --grep @Web --workers=4
+      run: npm run cloudchromeNewConfig
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
