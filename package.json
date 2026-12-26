@@ -6,7 +6,7 @@
   "scripts": {
     "regression": "npx playwright test",
     "webTests": "npx playwright test --grep \"@Web\"",
-    "chromeNewConfig": "npx playwright test tests/ClientAppPO.spec.ts --config playwright.config.ts --project=chrome --grep \"@Web\"",
+    "chromeNewConfig": "npx playwright test tests/ClientAppPO.spec.ts --config playwright.config.ts --project=chrome_non_setup --grep \"@Web\"",
     "cloudchromeConfig": "npx playwright test tests/ClientAppPO_fixture.spec.ts --config=playwright.service.config.ts --project=chrome --grep \"@Web\" --workers=4",
     "cloudchromeConfignotweb": "npx playwright test tests/ClientAppPO_fixture.spec.ts --config=playwright.service.config.ts --project=chrome --grep-invert \"@Web\" --workers=4"
   },
