@@ -95,7 +95,6 @@ test.describe("Custome Test", () => {
 
         await orderHistoryPage.searchOrderandSelect(orderId!)
 
-        
     })
 
 })
