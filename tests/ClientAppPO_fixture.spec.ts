@@ -25,11 +25,12 @@ test.describe("2 tests are serially", () => {
             // Without use POManager using fixture
             //const pomanager = new POManager(page)
 
-            // await pomanager.loginPage.login(data.username, data.password)
-            await loginPage.open() //
+            // await pomanager.loginPage.login(data.username, data.password)  
+            await loginPage.open() 
 
             // For use .env value need to install npm i --save-dev @types/node and then configure tsconfig.json 
-            await loginPage.login(process.env.TEST_USERNAME!, data.password) // getting username from .env and password from placeorderTestData.json file
+            // When auth.setup.ts is not configured then enable this below line
+            //await loginPage.login(process.env.TEST_USERNAME!, data.password) // getting username from .env and password from placeorderTestData.json file
 
             // await pomanager.dashboardPage.searchProduct(data.productName)
             // await pomanager.dashboardPage.navigateToCart()
@@ -71,11 +72,11 @@ test.describe("Custome Test", () => {
     // })
 
     //Project-Level Parameterization (Fixtures & Config)
-    customtest1("@Web Login to Complete Order ", async ({ loginPage, dashBoardPage, checkoutPage, paymentPage, orderConfirmationPage, orderHistoryPage, testDataForOrder }) => {
+    customtest("@Web Login to Complete Order ", async ({ loginPage, dashBoardPage, checkoutPage, paymentPage, orderConfirmationPage, orderHistoryPage, testDataForOrder }) => {
 
         // await loginPage.open()
-        // await loginPage.login(testDataForOrder.username, testDataForOrder.password)
-        //Above two steps are handled by authFixture.ts - don't need to login each and every test 
+        // await loginPage.login(testDataForOrder.username, testDataForOrder.password) // When auth.setup.ts is not configured
+        await loginPage.open() 
 
         await dashBoardPage.searchProduct(testDataForOrder.productName)
 
@@ -97,3 +98,4 @@ test.describe("Custome Test", () => {
     })
 
 })
+

@@ -22,7 +22,7 @@ export default defineConfig({
   timeout: 60000, //test timeout
   globalTimeout: 360000, //Global timeout
   expect: {
-    timeout: 7500
+    timeout: 7500 //Default 5000
   },
   use: {
     baseURL: process.env.BASE_URL,
@@ -47,6 +47,10 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name : 'setup',
+      testMatch : /.*\.setup\.ts/
+    },
+    {
       name: 'safari',
       use: {
         browserName: 'webkit',
@@ -59,6 +63,7 @@ export default defineConfig({
     },
     {
       name: 'chrome',
+      testMatch: / .*\ClientAppPO_fixture\.spec\.ts/,
       use: {
         browserName: 'chromium',
         headless: false,
@@ -68,7 +73,23 @@ export default defineConfig({
         trace: 'on',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure', //record trace for each test, but remove it when test successed.
-      }
+        storageState: 'playwright/.auth/user.json' 
+      },
+      dependencies: ['setup']
+    },
+    {
+      name: 'chrome_non_setup',
+      testIgnore: / .*\ClientAppPO_fixture\.spec\.ts/,
+      use: {
+        browserName: 'chromium',
+        headless: false,
+        //viewport:{width:720 , height:720}, //Window size
+        ignoreHTTPSErrors: true, //SSL Certification
+        permissions: ['geolocation'], //allow location popup
+        trace: 'on',
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure', //record trace for each test, but remove it when test successed.
+      },
     }
   ]
 });
