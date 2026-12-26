@@ -1,7 +1,7 @@
 //import { test, expect } from '@playwright/test'
 //import { POManager } from '../pageobjects/POManager'
-import { test , expect } from '../fixtures/base_fixture'
-import { customtest1  } from '../fixtures/authFixture';
+import { test, expect } from '../fixtures/base_fixture'
+import { customtest1 } from '../fixtures/authFixture';
 import placeorderTestData from '../utils/placeorderTestData.json'
 import { customtest } from '../utils/test-base'
 
@@ -13,7 +13,7 @@ const dataset = JSON.parse(JSON.stringify(placeorderTestData))
 //Test-Level Parameterization (Data-Driven)
 
 test.describe("2 tests are serially", () => {
-    
+
     test.describe.configure({ mode: 'serial' })
     for (const data of dataset) {
 
@@ -26,7 +26,7 @@ test.describe("2 tests are serially", () => {
             //const pomanager = new POManager(page)
 
             // await pomanager.loginPage.login(data.username, data.password)  
-            await loginPage.open() 
+            await loginPage.open()
 
             // For use .env value need to install npm i --save-dev @types/node and then configure tsconfig.json 
             // When auth.setup.ts is not configured then enable this below line
@@ -76,7 +76,7 @@ test.describe("Custome Test", () => {
 
         // await loginPage.open()
         // await loginPage.login(testDataForOrder.username, testDataForOrder.password) // When auth.setup.ts is not configured
-        await loginPage.open() 
+        await loginPage.open()
 
         await dashBoardPage.searchProduct(testDataForOrder.productName)
 
