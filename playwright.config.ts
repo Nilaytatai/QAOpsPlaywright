@@ -47,8 +47,8 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name : 'setup',
-      testMatch : /.*\.setup\.ts/
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/
     },
     {
       name: 'safari',
@@ -73,7 +73,7 @@ export default defineConfig({
         trace: 'on',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure', //record trace for each test, but remove it when test successed.
-        storageState: 'playwright/.auth/user.json' 
+        storageState: 'playwright/.auth/user.json'
       },
       dependencies: ['setup']
     },
