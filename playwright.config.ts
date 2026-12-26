@@ -63,7 +63,7 @@ export default defineConfig({
     },
     {
       name: 'chrome',
-      testMatch: / .*\ClientAppPO_fixture\.spec\.ts/,
+      testMatch: /.*ClientAppPO_fixture\.spec\.ts/,
       use: {
         browserName: 'chromium',
         headless: false,
@@ -79,7 +79,7 @@ export default defineConfig({
     },
     {
       name: 'chrome_non_setup',
-      testIgnore: / .*\ClientAppPO_fixture\.spec\.ts/,
+      testIgnore: /.*ClientAppPO_fixture\.spec\.ts/,
       use: {
         browserName: 'chromium',
         headless: false,
