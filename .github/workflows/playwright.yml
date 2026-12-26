@@ -25,7 +25,9 @@ jobs:
     - name: Run Playwright tests
       if: github.event_name == 'push'
       env:
-        PLAYWRIGHT_SERVICE_URL : ${{vars.PLAYWRIGHT_SERVICE_URL}}
+        PLAYWRIGHT_SERVICE_URL : ${{vars.PLAYWRIGHT_SERVICE_URL}},
+        TEST_USERNAME : ${{vars.TEST_USERNAME}}
+        TEST_PASSWORD : ${{vars.TEST_PASSWORD}}
       run: |
         npm run cloudchromeConfig
         npm run cloudchromeConfignotweb
